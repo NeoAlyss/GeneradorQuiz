@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.view.View
 
 class AgregarActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,5 +35,14 @@ class AgregarActivity : AppCompatActivity() {
             val valorActual = edtCantPreguntas?.text.toString().toIntOrNull() ?: 1
             edtCantPreguntas?.setText((valorActual + 1).toString())
         }
+    }
+
+    fun volver(view: View) {
+        finish()
+    }
+
+    // Guardar: por ahora vuelve (validación y Toast en el commit 4)
+    fun guardarQuiz(view: View) {
+        finish()
     }
 }

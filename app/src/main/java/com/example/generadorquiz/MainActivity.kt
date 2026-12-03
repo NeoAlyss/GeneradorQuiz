@@ -5,6 +5,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.content.Intent
+import android.view.View
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -16,5 +18,16 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+    }
+
+    // Ingresar: por ahora abre el Menú sin validar (la validación es el commit 3)
+    fun ingresar(view: View) {
+        startActivity(Intent(this, MenuActivity::class.java))
+        finish() // cierra el Login para que el botón atrás no vuelva a él
+    }
+
+    // Texto "¿No tienes cuenta? Regístrate": abre el Registro
+    fun irARegistro(view: View) {
+        startActivity(Intent(this, RegistroActivity::class.java))
     }
 }

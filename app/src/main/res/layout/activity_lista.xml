@@ -5,15 +5,23 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp"
     tools:context=".ListaActivity">
 
+    <!-- Barra: título + íconos -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:padding="16dp">
+
+        <ImageButton
+            android:id="@+id/btnVolverLista"
+            style="@style/BotonCirculo"
+            android:layout_marginEnd="12dp"
+            android:onClick="volver"
+            android:contentDescription="@string/btnVolverLista"
+            android:src="@drawable/ic_volver" />
 
         <TextView
             android:id="@+id/txtTituloLista"
@@ -21,40 +29,249 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@string/app_name" />
+            android:text="@string/txtTituloLista" />
 
         <ImageButton
             android:id="@+id/btnModoOscuroLista"
             style="@style/BotonIcono"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:layout_marginEnd="12dp"
-            android:src="@drawable/ic_modo_oscuro"
-            android:contentDescription="@string/btnModoOscuroLista" />
+            android:contentDescription="@string/btnModoOscuroLista"
+            android:src="@drawable/ic_modo_oscuro" />
 
         <ImageButton
-            android:id="@+id/btnSalirLista"
+            android:id="@+id/btnAgregarLista"
+            android:onClick="abrirAgregar"
             style="@style/BotonIcono"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:src="@android:drawable/ic_menu_close_clear_cancel"
-            android:contentDescription="@string/btnSalirLista" />
+            android:layout_marginStart="12dp"
+            android:contentDescription="@string/btnAgregarLista"
+            android:src="@android:drawable/ic_input_add" />
 
+        <ImageButton
+            android:id="@+id/btnSalirLista"
+            android:onClick="cerrarSesion"
+            style="@style/BotonCirculoPeligro"
+            android:layout_marginStart="12dp"
+            android:contentDescription="@string/btnSalirLista"
+            android:src="@android:drawable/ic_menu_close_clear_cancel" />
     </LinearLayout>
 
-    <Button
-        android:id="@+id/btnJugarLista"
-        style="@style/BotonMenu"
-        android:text="@string/btnJugarLista" />
+    <!-- Lista de quizzes (en la A1 se cambia por un RecyclerView) -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-    <Button
-        android:id="@+id/btnNuevoQuizLista"
-        style="@style/BotonMenu"
-        android:text="@string/btnNuevoQuizLista" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp">
 
-    <Button
-        android:id="@+id/btnIALista"
-        style="@style/BotonMenu"
-        android:text="@string/btnIALista" />
+            <!-- Quiz 1 -->
+            <LinearLayout style="@style/FilaTarjeta">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/txtTituloQuiz1"
+                        style="@style/TextoFilaTitulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/txtTituloQuiz1" />
+
+                    <TextView
+                        android:id="@+id/txtInfoQuiz1"
+                        style="@style/TextoSecundario"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/txtInfoQuiz1" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btnJugarQuiz1"
+                    style="@style/BotonIcono"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:contentDescription="@string/btnJugarLista"
+                    android:src="@android:drawable/ic_media_play" />
+                <ImageButton
+                    android:id="@+id/btnEditarQuiz1"
+                    android:onClick="abrirEditar"
+                    style="@style/BotonIcono"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="@string/btnEditarLista"
+                    android:src="@android:drawable/ic_menu_edit" />
+
+                <ImageButton
+                    android:id="@+id/btnEliminarQuiz1"
+                    android:onClick="mostrarAvisoEliminar"
+                    style="@style/BotonIcono"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="@string/btnEliminarLista"
+                    android:src="@android:drawable/ic_menu_delete" />
+            </LinearLayout>
+
+            <!-- Quiz 2 -->
+            <LinearLayout style="@style/FilaTarjeta">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/txtTituloQuiz2"
+                        style="@style/TextoFilaTitulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/txtTituloQuiz2" />
+
+                    <TextView
+                        android:id="@+id/txtInfoQuiz2"
+                        style="@style/TextoSecundario"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/txtInfoQuiz2" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btnJugarQuiz2"
+                    style="@style/BotonIcono"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:contentDescription="@string/btnJugarLista"
+                    android:src="@android:drawable/ic_media_play" />
+                <ImageButton
+                    android:id="@+id/btnEditarQuiz2"
+                    android:onClick="abrirEditar"
+                    style="@style/BotonIcono"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="@string/btnEditarLista"
+                    android:src="@android:drawable/ic_menu_edit" />
+
+                <ImageButton
+                    android:id="@+id/btnEliminarQuiz2"
+                    android:onClick="mostrarAvisoEliminar"
+                    style="@style/BotonIcono"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="@string/btnEliminarLista"
+                    android:src="@android:drawable/ic_menu_delete" />
+            </LinearLayout>
+
+            <!-- Quiz 3 -->
+            <LinearLayout style="@style/FilaTarjeta">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/txtTituloQuiz3"
+                        style="@style/TextoFilaTitulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/txtTituloQuiz3" />
+
+                    <TextView
+                        android:id="@+id/txtInfoQuiz3"
+                        style="@style/TextoSecundario"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/txtInfoQuiz3" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btnJugarQuiz3"
+                    style="@style/BotonIcono"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:contentDescription="@string/btnJugarLista"
+                    android:src="@android:drawable/ic_media_play" />
+                <ImageButton
+                    android:id="@+id/btnEditarQuiz3"
+                    android:onClick="abrirEditar"
+                    style="@style/BotonIcono"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="@string/btnEditarLista"
+                    android:src="@android:drawable/ic_menu_edit" />
+
+                <ImageButton
+                    android:id="@+id/btnEliminarQuiz3"
+                    android:onClick="mostrarAvisoEliminar"
+                    style="@style/BotonIcono"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="@string/btnEliminarLista"
+                    android:src="@android:drawable/ic_menu_delete" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Aviso al eliminar: escondido en la app, visible en la vista previa -->
+    <LinearLayout
+        android:id="@+id/layoutAvisoEliminar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:background="@color/fondoTarjeta"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/txtAvisoEliminarLista"
+            style="@style/TextoFilaTitulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/txtAvisoEliminarLista" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnCancelarLista"
+                android:onClick="cancelarEliminar"
+                style="@style/BotonPrincipal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/btnCancelarLista" />
+
+            <Button
+                android:id="@+id/btnConfirmarEliminarLista"
+                android:onClick="confirmarEliminar"
+                style="@style/BotonPeligro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/btnConfirmarEliminarLista" />
+        </LinearLayout>
+    </LinearLayout>
 
 </LinearLayout>

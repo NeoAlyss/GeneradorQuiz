@@ -40,6 +40,21 @@
         <item name="tint">@color/primario</item>
     </style>
 
+    <!-- Botón de ícono dentro de un círculo morado (volver) -->
+    <style name="BotonCirculo">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:background">@drawable/fondo_circulo_primario</item>
+        <item name="tint">@color/textoSobrePrimario</item>
+    </style>
+
+    <!-- Igual, pero en rojo (cerrar sesión) -->
+    <style name="BotonCirculoPeligro" parent="BotonCirculo">
+        <item name="android:background">@drawable/fondo_circulo_peligro</item>
+    </style>
+
     <style name="FilaTarjeta">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

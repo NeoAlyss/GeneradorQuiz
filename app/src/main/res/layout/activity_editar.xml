@@ -25,6 +25,7 @@
 
         <ImageButton
             android:id="@+id/btnVolverEditarQuiz"
+            android:onClick="volver"
             style="@style/BotonIcono"
             android:layout_width="32dp"
             android:layout_height="32dp"
@@ -437,6 +438,7 @@
 
         <Button
             android:id="@+id/btnGuardarEditarQuiz"
+            android:onClick="guardarCambios"
             style="@style/BotonPrincipal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
