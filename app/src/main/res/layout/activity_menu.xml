@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    tools:context=".MenuActivity">
+
+    <!-- Barra: nombre de la app + modo oscuro + cerrar sesión -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/txtTituloMenu"
+            style="@style/TituloPantalla"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/app_name" />
+
+        <ImageButton
+            android:id="@+id/btnModoOscuroMenu"
+            style="@style/BotonIcono"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="@string/btnModoOscuroMenu"
+            android:src="@drawable/ic_modo_oscuro" />
+
+    </LinearLayout>
+
+    <!-- Los 3 botones se reparten la pantalla (BotonMenu: height 0dp + weight 1) -->
+    <Button
+        android:id="@+id/btnJugarMenu"
+        android:onClick="abrirLista"
+        style="@style/BotonMenu"
+        android:text="@string/btnJugarMenu" />
+
+    <Button
+        android:id="@+id/btnNuevoQuizMenu"
+        android:onClick="abrirAgregar"
+        style="@style/BotonMenu"
+        android:text="@string/btnNuevoQuizMenu" />
+
+    <Button
+        android:id="@+id/btnIAMenu"
+        android:onClick="abrirIA"
+        style="@style/BotonMenu"
+        android:text="@string/btnIAMenu" />
+
+
+    <!-- Cerrar sesión: botón rojo al final -->
+    <Button
+        android:id="@+id/btnSalirMenu"
+        android:onClick="cerrarSesion"
+        style="@style/BotonPeligro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/btnSalirMenu" />
+</LinearLayout>
