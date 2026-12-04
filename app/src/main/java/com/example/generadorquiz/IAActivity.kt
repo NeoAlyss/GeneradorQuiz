@@ -1,15 +1,21 @@
 package com.example.generadorquiz
 
 import android.os.Bundle
-import android.widget.Button
+import android.view.View
 import android.widget.EditText
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import android.view.View
 
 class IAActivity : AppCompatActivity() {
+
+    // Campos de la IA
+    lateinit var edtTema: EditText
+    lateinit var edtCantidad: EditText
+    lateinit var preguntasGeneradas: List<TextView>   // el área de respuesta
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -20,21 +26,30 @@ class IAActivity : AppCompatActivity() {
             insets
         }
 
-        val edtCantPreguntas = findViewById<EditText>(R.id.edtCantPreguntasIA)
-        val btnRestar = findViewById<Button>(R.id.btnRestarPreguntasIA)
-        val btnSumar = findViewById<Button>(R.id.btnSumarPreguntasIA)
+        // Traer los campos del layout
+        edtTema = findViewById(R.id.edtTemaIA)
+        edtCantidad = findViewById(R.id.edtCantPreguntasIA)
 
-        btnRestar?.setOnClickListener {
-            val valorActual = edtCantPreguntas?.text.toString().toIntOrNull() ?: 1
-            if (valorActual > 1) {
-                edtCantPreguntas?.setText((valorActual - 1).toString())
-            }
-        }
+        preguntasGeneradas = listOf(
+            findViewById(R.id.txtPreguntaGenerada1),
+            findViewById(R.id.txtPreguntaGenerada2),
+            findViewById(R.id.txtPreguntaGenerada3),
+            findViewById(R.id.txtPreguntaGenerada4)
+        )
+    }
 
-        btnSumar?.setOnClickListener {
-            val valorActual = edtCantPreguntas?.text.toString().toIntOrNull() ?: 1
-            edtCantPreguntas?.setText((valorActual + 1).toString())
+    // Botón − : resta 1, sin bajar de 1
+    fun restarPreguntas(view: View) {
+        val valorActual = edtCantidad.text.toString().toIntOrNull() ?: 1
+        if (valorActual > 1) {
+            edtCantidad.setText((valorActual - 1).toString())
         }
+    }
+
+    // Botón + : suma 1
+    fun sumarPreguntas(view: View) {
+        val valorActual = edtCantidad.text.toString().toIntOrNull() ?: 1
+        edtCantidad.setText((valorActual + 1).toString())
     }
 
     fun volver(view: View) {

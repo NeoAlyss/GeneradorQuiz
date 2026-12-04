@@ -1,13 +1,27 @@
 package com.example.generadorquiz
 
 import android.os.Bundle
+import android.view.View
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.RadioButton
+import android.widget.RadioGroup
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import android.view.View
 
 class RegistroActivity : AppCompatActivity() {
+
+    // Campos del Registro
+    lateinit var edtNombre: EditText
+    lateinit var edtCorreo: EditText
+    lateinit var edtClave: EditText
+    lateinit var edtRepetirClave: EditText
+    lateinit var rgUso: RadioGroup
+    lateinit var chkTerminos: CheckBox
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -17,10 +31,23 @@ class RegistroActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        // Traer los campos del layout
+        edtNombre = findViewById(R.id.edtNombreRegistro)
+        edtCorreo = findViewById(R.id.edtCorreoRegistro)
+        edtClave = findViewById(R.id.edtContrasenaRegistro)
+        edtRepetirClave = findViewById(R.id.edtRepetirContrasenaRegistro)
+        rgUso = findViewById(R.id.rgUsoRegistro)
+        chkTerminos = findViewById(R.id.chkTerminosRegistro)
     }
 
-    // Crear cuenta: por ahora solo vuelve al Login (validaciones en el commit 4)
+    // Crear cuenta: lee el nombre y la opción elegida (validaciones en el commit 4)
     fun crearCuenta(view: View) {
+        val nombre = edtNombre.text.toString().trim()
+        // Busca el RadioButton marcado dentro del RadioGroup y lee su texto
+        val opcion = findViewById<RadioButton>(rgUso.checkedRadioButtonId).text.toString()
+
+        Toast.makeText(this, getString(R.string.msgRegistroOk, nombre, opcion), Toast.LENGTH_LONG).show()
         finish()
     }
 

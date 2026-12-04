@@ -26,6 +26,8 @@
     <string name="chkTerminosRegistro">Acepto los Términos y Condiciones.</string>
     <string name="btnCrearCuentaRegistro">Crear cuenta</string>
     <string name="txtVolverLoginRegistro">¿Ya tienes cuenta? Ingresa.</string>
+    <!-- Mensajes -->
+    <string name="msgRegistroOk">Cuenta creada para %1$s. Usará la app para: %2$s</string>
 
     <!-- ==================== MENU ==================== -->
     <string name="btnModoOscuroMenu">Cambiar a modo oscuro</string>

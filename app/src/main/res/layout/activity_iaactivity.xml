@@ -49,7 +49,7 @@
             style="@style/TextoFilaTitulo" />
 
         <EditText
-            android:id="@+id/edtAnimo"
+            android:id="@+id/edtTemaIA"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -84,12 +84,14 @@
 
             <Button
                 android:id="@+id/btnRestarPreguntasIA"
+                android:onClick="restarPreguntas"
                 style="@style/BotonContador"
                 android:layout_marginStart="8dp"
                 android:text="@string/btnRestarPreguntas" />
 
             <Button
                 android:id="@+id/btnSumarPreguntasIA"
+                android:onClick="sumarPreguntas"
                 style="@style/BotonContador"
                 android:layout_marginStart="4dp"
                 android:text="@string/btnSumarPreguntas" />
@@ -121,7 +123,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingLeft="10dp">
+                android:paddingStart="10dp">
 
                 <TextView
                     android:id="@+id/txtPreguntaGenerada1"
@@ -132,33 +134,30 @@
                     style="@style/TextoPregunta" />
 
                 <RadioGroup
-                    android:id="@+id/rgUsoRegistro"
+                    android:id="@+id/rgPreguntaGenerada1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
                     <RadioButton
-                        android:id="@+id/rbEstudiar"
+                        android:id="@+id/rbP1Op1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginRight="8dp"
                         android:layout_marginEnd="8dp"
                         android:checked="true"
                         android:text="@string/rbP1Op1IA" />
 
                     <RadioButton
-                        android:id="@+id/rbEnsenar"
+                        android:id="@+id/rbP1Op2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginRight="8dp"
                         android:layout_marginEnd="8dp"
                         android:text="@string/rbP1Op2IA" />
 
                     <RadioButton
-                        android:id="@+id/rbJugar"
+                        android:id="@+id/rbP1Op3"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginRight="8dp"
                         android:layout_marginEnd="8dp"
                         android:text="@string/rbP1Op3IA" />
                 </RadioGroup>
@@ -181,7 +180,6 @@
                         android:id="@+id/rbP2Op1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginRight="8dp"
                         android:layout_marginEnd="8dp"
                         android:checked="true"
                         android:text="@string/rbP2Op1IA" />
@@ -190,7 +188,6 @@
                         android:id="@+id/rbP2Op2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginRight="8dp"
                         android:layout_marginEnd="8dp"
                         android:text="@string/rbP2Op2IA" />
 
@@ -198,7 +195,6 @@
                         android:id="@+id/rbP2Op3"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginRight="8dp"
                         android:layout_marginEnd="8dp"
                         android:text="@string/rbP2Op3IA" />
                 </RadioGroup>
@@ -221,7 +217,6 @@
                         android:id="@+id/rbP3Op1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginRight="8dp"
                         android:layout_marginEnd="8dp"
                         android:checked="true"
                         android:text="@string/rbP3Op1IA" />
@@ -230,7 +225,6 @@
                         android:id="@+id/rbP3Op2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginRight="8dp"
                         android:layout_marginEnd="8dp"
                         android:text="@string/rbP3Op2IA" />
 
@@ -238,7 +232,6 @@
                         android:id="@+id/rbP3Op3"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginRight="8dp"
                         android:layout_marginEnd="8dp"
                         android:text="@string/rbP3Op3IA" />
                 </RadioGroup>
@@ -261,7 +254,6 @@
                         android:id="@+id/rbP4Op1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginRight="8dp"
                         android:layout_marginEnd="8dp"
                         android:checked="true"
                         android:text="@string/rbP4Op1IA" />
@@ -270,7 +262,6 @@
                         android:id="@+id/rbP4Op2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginRight="8dp"
                         android:layout_marginEnd="8dp"
                         android:text="@string/rbP4Op2IA" />
 
@@ -278,7 +269,6 @@
                         android:id="@+id/rbP4Op3"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginRight="8dp"
                         android:layout_marginEnd="8dp"
                         android:text="@string/rbP4Op3IA" />
                 </RadioGroup>

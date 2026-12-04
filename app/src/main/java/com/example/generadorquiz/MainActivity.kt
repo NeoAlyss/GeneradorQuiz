@@ -1,14 +1,20 @@
 package com.example.generadorquiz
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.View
+import android.widget.EditText
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import android.content.Intent
-import android.view.View
 
 class MainActivity : AppCompatActivity() {
+
+    // Campos del Login
+    lateinit var edtCorreo: EditText
+    lateinit var edtClave: EditText
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -18,6 +24,10 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        // Traer los campos del layout
+        edtCorreo = findViewById(R.id.edtCorreoLogin)
+        edtClave = findViewById(R.id.edtClaveLogin)
     }
 
     // Ingresar: por ahora abre el Menú sin validar (la validación es el commit 3)
