@@ -119,8 +119,11 @@
     <string name="rbP4Op2IA">Bogotá</string>
     <string name="rbP4Op3IA">Caracas</string>
 
-    <!-- ==================== Validaciones registro ==================== -->
+    <!-- ==================== Validaciones login y registro ==================== -->
     <string name="errCorreoVacio">Ingresa tu correo</string>
     <string name="errCorreoInvalido">Ingresa un correo válido</string>
     <string name="errClaveCorta">La clave debe tener al menos 6 caracteres</string>
+    <string name="errNombreVacio">Ingresa tu nombre</string>
+    <string name="errClavesDistintas">Las claves no coinciden</string>
+    <string name="errTerminos">Debes aceptar los términos y condiciones</string>
 </resources>

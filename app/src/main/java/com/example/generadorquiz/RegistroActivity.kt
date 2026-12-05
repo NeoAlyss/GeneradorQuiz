@@ -11,6 +11,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.util.Patterns
 
 class RegistroActivity : AppCompatActivity() {
 
@@ -42,9 +43,48 @@ class RegistroActivity : AppCompatActivity() {
     }
 
     // Crear cuenta: lee el nombre y la opción elegida (validaciones en el commit 4)
+// Crear cuenta: valida los campos, lee la opción del RadioGroup y vuelve al Login
     fun crearCuenta(view: View) {
         val nombre = edtNombre.text.toString().trim()
-        // Busca el RadioButton marcado dentro del RadioGroup y lee su texto
+        val correo = edtCorreo.text.toString().trim()
+        val clave = edtClave.text.toString()
+        val repetirClave = edtRepetirClave.text.toString()
+
+        if (nombre.isEmpty()) {
+            edtNombre.error = getString(R.string.errNombreVacio)
+            edtNombre.requestFocus()
+            return
+        }
+
+        if (correo.isEmpty()) {
+            edtCorreo.error = getString(R.string.errCorreoVacio)
+            edtCorreo.requestFocus()
+            return
+        }
+
+        if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+            edtCorreo.error = getString(R.string.errCorreoInvalido)
+            edtCorreo.requestFocus()
+            return
+        }
+
+        if (clave.length < 6) {
+            edtClave.error = getString(R.string.errClaveCorta)
+            edtClave.requestFocus()
+            return
+        }
+
+        if (clave != repetirClave) {
+            edtRepetirClave.error = getString(R.string.errClavesDistintas)
+            edtRepetirClave.requestFocus()
+            return
+        }
+
+        if (!chkTerminos.isChecked) {
+            Toast.makeText(this, getString(R.string.errTerminos), Toast.LENGTH_SHORT).show()
+            return
+        }
+
         val opcion = findViewById<RadioButton>(rgUso.checkedRadioButtonId).text.toString()
 
         Toast.makeText(this, getString(R.string.msgRegistroOk, nombre, opcion), Toast.LENGTH_LONG).show()
