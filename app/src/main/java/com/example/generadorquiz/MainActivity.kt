@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.util.Patterns
 
 class MainActivity : AppCompatActivity() {
 
@@ -32,8 +33,29 @@ class MainActivity : AppCompatActivity() {
 
     // Ingresar: por ahora abre el Menú sin validar (la validación es el commit 3)
     fun ingresar(view: View) {
-        startActivity(Intent(this, MenuActivity::class.java))
-        finish() // cierra el Login para que el botón atrás no vuelva a él
+        val correo = edtCorreo.text.toString().trim()
+        val clave = edtClave.text.toString()
+
+        if (correo.isEmpty()) {
+            edtCorreo.error = getString(R.string.errCorreoVacio)
+            edtCorreo.requestFocus()
+            return
+        }
+
+        if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+            edtCorreo.error = getString(R.string.errCorreoInvalido)
+            edtCorreo.requestFocus()
+            return
+        }
+
+        if (clave.length < 6) {
+            edtClave.error = getString(R.string.errClaveCorta)
+            edtClave.requestFocus()
+            return
+        }
+
+        startActivity(Intent(this, ListaActivity::class.java))
+        finish()
     }
 
     // Texto "¿No tienes cuenta? Regístrate": abre el Registro
