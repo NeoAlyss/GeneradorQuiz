@@ -8,7 +8,7 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
-class QuizAdaptador(val quizzes: List<Quiz>) : RecyclerView.Adapter<QuizAdaptador.QuizViewHolder>() {
+class QuizAdapter(val quizzes: List<Quiz>) : RecyclerView.Adapter<QuizAdapter.QuizViewHolder>() {
 
     // Guarda los componentes de una fila para no buscarlos cada vez
     class QuizViewHolder(view: View) : RecyclerView.ViewHolder(view) {

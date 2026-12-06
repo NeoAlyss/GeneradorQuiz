@@ -9,6 +9,8 @@ import android.content.Intent
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class ListaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,6 +22,21 @@ class ListaActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        // Datos de la lista (por ahora escritos en el código)
+        val quizzes = listOf(
+            Quiz("Capitales de Sudamérica", "Geografía", 10, 0),
+            Quiz("Sistema Solar", "Ciencias", 8, 0),
+            Quiz("Historia de Chile", "Historia", 12, 0),
+            Quiz("Tablas de multiplicar", "Matemáticas", 10, 0),
+            Quiz("Animales de Chile", "Ciencias", 6, 0),
+            Quiz("Banderas del mundo", "Geografía", 15, 0)
+        )
+
+        // Conectar el RecyclerView con su adaptador
+        val rvQuizzes = findViewById<RecyclerView>(R.id.rvQuizzesLista)
+        rvQuizzes.layoutManager = LinearLayoutManager(this)
+        rvQuizzes.adapter = QuizAdapter(quizzes)
     }
 
     // Flecha: vuelve al Menú
@@ -29,29 +46,6 @@ class ListaActivity : AppCompatActivity() {
 
     fun abrirIA(view: View) {
         startActivity(Intent(this, IAActivity::class.java))
-    }
-
-    // Cada fila manda sus datos al Detalle
-    fun abrirDetalleQuiz1(view: View) {
-        abrirDetalle(getString(R.string.txtTituloQuiz1), "Geografía", 10, 0)
-    }
-
-    fun abrirDetalleQuiz2(view: View) {
-        abrirDetalle(getString(R.string.txtTituloQuiz2), "Ciencias", 8, 0)
-    }
-
-    fun abrirDetalleQuiz3(view: View) {
-        abrirDetalle(getString(R.string.txtTituloQuiz3), "Historia", 12, 0)
-    }
-
-    // Arma el Intent con los datos del quiz y abre el Detalle
-    fun abrirDetalle(titulo: String, categoria: String, preguntas: Int, vecesJugado: Int) {
-        val intent = Intent(this, DetalleActivity::class.java)
-        intent.putExtra("titulo", titulo)
-        intent.putExtra("categoria", categoria)
-        intent.putExtra("preguntas", preguntas)
-        intent.putExtra("vecesJugado", vecesJugado)
-        startActivity(intent)
     }
 
     fun abrirAgregar(view: View) {

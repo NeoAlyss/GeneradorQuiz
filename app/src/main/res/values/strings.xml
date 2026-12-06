@@ -51,13 +51,6 @@
     <string name="btnCancelarLista">Cancelar</string>
     <string name="btnConfirmarEliminarLista">Eliminar</string>
     <string name="msgQuizEliminado">Quiz eliminado</string>
-    <!-- Datos de ejemplo (en la A1 pasan a Kotlin) -->
-    <string name="txtTituloQuiz1">Capitales de Sudamérica</string>
-    <string name="txtInfoQuiz1">10 preguntas · Geografía</string>
-    <string name="txtTituloQuiz2">Sistema Solar</string>
-    <string name="txtInfoQuiz2">8 preguntas · Ciencias</string>
-    <string name="txtTituloQuiz3">Historia de Chile</string>
-    <string name="txtInfoQuiz3">12 preguntas · Historia</string>
 
     <!-- ==================== COMUNES (Agregar / Editar / IA) ==================== -->
     <string name="btnVolverMenu">Volver al menú principal</string>
