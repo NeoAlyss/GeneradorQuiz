@@ -54,7 +54,7 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        startActivity(Intent(this, ListaActivity::class.java))
+        startActivity(Intent(this, MenuActivity::class.java))
         finish()
     }
 

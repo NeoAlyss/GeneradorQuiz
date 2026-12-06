@@ -27,6 +27,33 @@ class ListaActivity : AppCompatActivity() {
         finish()
     }
 
+    fun abrirIA(view: View) {
+        startActivity(Intent(this, IAActivity::class.java))
+    }
+
+    // Cada fila manda sus datos al Detalle
+    fun abrirDetalleQuiz1(view: View) {
+        abrirDetalle(getString(R.string.txtTituloQuiz1), "Geografía", 10, 0)
+    }
+
+    fun abrirDetalleQuiz2(view: View) {
+        abrirDetalle(getString(R.string.txtTituloQuiz2), "Ciencias", 8, 0)
+    }
+
+    fun abrirDetalleQuiz3(view: View) {
+        abrirDetalle(getString(R.string.txtTituloQuiz3), "Historia", 12, 0)
+    }
+
+    // Arma el Intent con los datos del quiz y abre el Detalle
+    fun abrirDetalle(titulo: String, categoria: String, preguntas: Int, vecesJugado: Int) {
+        val intent = Intent(this, DetalleActivity::class.java)
+        intent.putExtra("titulo", titulo)
+        intent.putExtra("categoria", categoria)
+        intent.putExtra("preguntas", preguntas)
+        intent.putExtra("vecesJugado", vecesJugado)
+        startActivity(intent)
+    }
+
     fun abrirAgregar(view: View) {
         startActivity(Intent(this, AgregarActivity::class.java))
     }
@@ -56,4 +83,6 @@ class ListaActivity : AppCompatActivity() {
         startActivity(Intent(this, MainActivity::class.java))
         finishAffinity()
     }
+
+
 }

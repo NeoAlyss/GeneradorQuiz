@@ -45,6 +45,7 @@
     <string name="btnJugarLista">Jugar quiz</string>
     <string name="btnEditarLista">Editar quiz</string>
     <string name="btnEliminarLista">Eliminar quiz</string>
+    <string name="btnIALista">Generar quiz con IA</string>
     <!-- Aviso al eliminar -->
     <string name="txtAvisoEliminarLista">¿Quieres eliminar este quiz?</string>
     <string name="btnCancelarLista">Cancelar</string>
