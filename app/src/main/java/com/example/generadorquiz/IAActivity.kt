@@ -8,6 +8,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.widget.Button
+import android.widget.ScrollView
 
 class IAActivity : AppCompatActivity() {
 
@@ -50,6 +52,23 @@ class IAActivity : AppCompatActivity() {
     fun sumarPreguntas(view: View) {
         val valorActual = edtCantidad.text.toString().toIntOrNull() ?: 1
         edtCantidad.setText((valorActual + 1).toString())
+    }
+
+    // Generar: valida el tema y muestra preguntas de ejemplo
+    fun generarPreguntas(view: View) {
+        val tema = edtTema.text.toString().trim()
+
+        if (tema.isEmpty()) {
+            edtTema.error = getString(R.string.errTemaVacio)
+            edtTema.requestFocus()
+            return
+        }
+
+        preguntasGeneradas[0].text = getString(R.string.txtPreguntaEjemploIA, tema)
+
+        findViewById<TextView>(R.id.txtQuizSugeridoIA).visibility = View.VISIBLE
+        findViewById<ScrollView>(R.id.scrollRespuestaIA).visibility = View.VISIBLE
+        findViewById<Button>(R.id.btnGuardarIA).visibility = View.VISIBLE
     }
 
     fun volver(view: View) {

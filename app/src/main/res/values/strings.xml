@@ -65,6 +65,14 @@
     <string name="btnRestarPreguntas">-</string>
     <string name="btnSumarPreguntas">+</string>
     <string name="btnGuardarQuiz">Guardar Quiz</string>
+    <string name="txtCategoriaQuiz">Categoría</string>
+    <string-array name="categoriasQuiz">
+        <item>Geografía</item>
+        <item>Ciencias</item>
+        <item>Historia</item>
+        <item>Matemáticas</item>
+        <item>Otra</item>
+    </string-array>
 
     <!-- ==================== FORMULARIO QUIZ (Agregar / Editar) ==================== -->
     <string name="txtNombreQuiz">Nombre del Quiz:</string>
@@ -120,11 +128,15 @@
     <string name="rbP4Op2IA">Bogotá</string>
     <string name="rbP4Op3IA">Caracas</string>
 
-    <!-- ==================== Validaciones login y registro ==================== -->
+    <!-- ==================== VALIDACIONES ==================== -->
     <string name="errCorreoVacio">Ingresa tu correo</string>
     <string name="errCorreoInvalido">Ingresa un correo válido</string>
     <string name="errClaveCorta">La clave debe tener al menos 6 caracteres</string>
     <string name="errNombreVacio">Ingresa tu nombre</string>
     <string name="errClavesDistintas">Las claves no coinciden</string>
     <string name="errTerminos">Debes aceptar los términos y condiciones</string>
+    <string name="errNombreQuizVacio">Ingresa el nombre del quiz</string>
+    <string name="msgQuizCreado">Quiz \"%2$s\" creado en %1$s</string>
+    <string name="errTemaVacio">Escribe un tema para tu quiz</string>
+    <string name="txtPreguntaEjemploIA">1. Pregunta de ejemplo sobre %1$s</string>
 </resources>

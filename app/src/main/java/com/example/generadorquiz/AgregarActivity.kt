@@ -7,6 +7,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.widget.Spinner
+import android.widget.Toast
 
 class AgregarActivity : AppCompatActivity() {
 
@@ -16,6 +18,7 @@ class AgregarActivity : AppCompatActivity() {
     lateinit var edtCantidad: EditText
     lateinit var preguntas: List<EditText>   // las 4 preguntas
     lateinit var opciones: List<EditText>    // las 12 opciones (3 por pregunta)
+    lateinit var spCategoria: Spinner
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,6 +34,7 @@ class AgregarActivity : AppCompatActivity() {
         edtNombre = findViewById(R.id.edtCrearNombreQuiz)
         edtDescripcion = findViewById(R.id.edtCrearDescripcionQuiz)
         edtCantidad = findViewById(R.id.edtCantPreguntasAgregar)
+        spCategoria = findViewById(R.id.spCategoriaAgregar)
 
         preguntas = listOf(
             findViewById(R.id.edtPregunta1),
@@ -73,8 +77,19 @@ class AgregarActivity : AppCompatActivity() {
         finish()
     }
 
-    // Guardar: por ahora vuelve (validación y Toast en el commit 4)
+    // Guardar: valida el nombre y muestra la categoría elegida
     fun guardarQuiz(view: View) {
+        val nombre = edtNombre.text.toString().trim()
+
+        if (nombre.isEmpty()) {
+            edtNombre.error = getString(R.string.errNombreQuizVacio)
+            edtNombre.requestFocus()
+            return
+        }
+
+        val categoria = spCategoria.selectedItem.toString()
+
+        Toast.makeText(this, getString(R.string.msgQuizCreado, categoria, nombre), Toast.LENGTH_LONG).show()
         finish()
     }
 }

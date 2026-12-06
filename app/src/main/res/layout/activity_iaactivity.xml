@@ -100,12 +100,15 @@
         <Button
             android:id="@+id/btnGenerarIA"
             style="@style/BotonPrincipal"
+            android:onClick="generarPreguntas"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="8dp"
             android:text="@string/btnGenerarIA"/>
 
         <TextView
+            android:id="@+id/txtQuizSugeridoIA"
+            android:visibility="gone"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -113,6 +116,8 @@
             style="@style/TextoFilaTitulo"/>
 
         <ScrollView
+            android:id="@+id/scrollRespuestaIA"
+            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
@@ -277,6 +282,7 @@
 
         <Button
             android:id="@+id/btnGuardarIA"
+            android:visibility="gone"
             android:onClick="guardarQuizIA"
             style="@style/BotonPrincipal"
             android:layout_width="match_parent"
