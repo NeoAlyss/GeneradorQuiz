@@ -32,7 +32,7 @@ class MenuActivity : AppCompatActivity() {
         startActivity(Intent(this, IAActivity::class.java))
     }
 
-    // X: vuelve al Login y cierra todas las pantallas abiertas (signOut en el commit 12)
+    // Cerrar sesión: vuelve al Login y cierra todas las pantallas abiertas
     fun cerrarSesion(view: View) {
         startActivity(Intent(this, MainActivity::class.java))
         finishAffinity()

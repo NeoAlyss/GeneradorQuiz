@@ -78,7 +78,7 @@ class ListaActivity : AppCompatActivity() {
         findViewById<LinearLayout>(R.id.layoutAvisoEliminar).visibility = View.GONE
     }
 
-    // X: vuelve al Login y cierra todas las pantallas abiertas (signOut en el commit 12)
+    // X: vuelve al Login y cierra todas las pantallas abiertas
     fun cerrarSesion(view: View) {
         startActivity(Intent(this, MainActivity::class.java))
         finishAffinity()

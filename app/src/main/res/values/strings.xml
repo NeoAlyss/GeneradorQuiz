@@ -139,4 +139,8 @@
     <string name="msgQuizCreado">Quiz \"%2$s\" creado en %1$s</string>
     <string name="errTemaVacio">Escribe un tema para tu quiz</string>
     <string name="txtPreguntaEjemploIA">1. Pregunta de ejemplo sobre %1$s</string>
+
+    <!-- ==================== FILA DE QUIZ (item_quiz) ==================== -->
+    <string name="txtInfoItem">%1$d preguntas · %2$s</string>
+    <string name="txtVecesJugadoItem">Jugado %1$d veces</string>
 </resources>

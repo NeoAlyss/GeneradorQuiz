@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/FilaTarjeta">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtTituloItem"
+            style="@style/TextoFilaTitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="Capitales de Sudamérica" />
+
+        <TextView
+            android:id="@+id/txtInfoItem"
+            style="@style/TextoSecundario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="10 preguntas · Geografía" />
+
+        <TextView
+            android:id="@+id/txtVecesJugadoItem"
+            style="@style/TextoSecundario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="Jugado 0 veces" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnJugarItem"
+        style="@style/BotonIcono"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:contentDescription="@string/btnJugarLista"
+        android:src="@android:drawable/ic_media_play" />
+
+    <ImageButton
+        android:id="@+id/btnEditarItem"
+        android:onClick="abrirEditar"
+        style="@style/BotonIcono"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="8dp"
+        android:contentDescription="@string/btnEditarLista"
+        android:src="@android:drawable/ic_menu_edit" />
+
+    <ImageButton
+        android:id="@+id/btnEliminarItem"
+        android:onClick="mostrarAvisoEliminar"
+        style="@style/BotonIcono"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="8dp"
+        android:contentDescription="@string/btnEliminarLista"
+        android:src="@android:drawable/ic_menu_delete" />
+</LinearLayout>

@@ -31,7 +31,7 @@ class MainActivity : AppCompatActivity() {
         edtClave = findViewById(R.id.edtClaveLogin)
     }
 
-    // Ingresar: por ahora abre el Menú sin validar (la validación es el commit 3)
+    // Ingresar: valida correo y clave, abre el Menú y cierra el Login
     fun ingresar(view: View) {
         val correo = edtCorreo.text.toString().trim()
         val clave = edtClave.text.toString()

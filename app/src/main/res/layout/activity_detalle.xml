@@ -34,7 +34,7 @@
             android:text="@string/txtTituloDetalle" />
     </LinearLayout>
 
-    <!-- Tarjeta con los datos del quiz (los llena el código en el commit 5) -->
+    <!-- Tarjeta con los datos del quiz (los llena DetalleActivity con lo que manda la Lista) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

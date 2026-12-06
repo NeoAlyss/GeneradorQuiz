@@ -73,7 +73,7 @@ class EditarActivity : AppCompatActivity() {
         finish()
     }
 
-    // Guardar cambios: por ahora vuelve (validación en el commit 4)
+    // Guardar cambios: vuelve a la pantalla anterior
     fun guardarCambios(view: View) {
         finish()
     }

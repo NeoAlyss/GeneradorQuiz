@@ -68,7 +68,7 @@
             android:src="@android:drawable/ic_menu_close_clear_cancel" />
     </LinearLayout>
 
-    <!-- Lista de quizzes (en la A1 se cambia por un RecyclerView) -->
+    <!-- Lista de quizzes -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"

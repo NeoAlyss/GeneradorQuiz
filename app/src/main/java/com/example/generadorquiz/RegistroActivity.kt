@@ -42,8 +42,7 @@ class RegistroActivity : AppCompatActivity() {
         chkTerminos = findViewById(R.id.chkTerminosRegistro)
     }
 
-    // Crear cuenta: lee el nombre y la opción elegida (validaciones en el commit 4)
-// Crear cuenta: valida los campos, lee la opción del RadioGroup y vuelve al Login
+    // Crear cuenta: valida los campos, lee la opción del RadioGroup y vuelve al Login
     fun crearCuenta(view: View) {
         val nombre = edtNombre.text.toString().trim()
         val correo = edtCorreo.text.toString().trim()
