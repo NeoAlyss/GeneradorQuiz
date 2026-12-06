@@ -132,6 +132,8 @@
     <string name="msgQuizCreado">Quiz \"%2$s\" creado en %1$s</string>
     <string name="errTemaVacio">Escribe un tema para tu quiz</string>
     <string name="txtPreguntaEjemploIA">1. Pregunta de ejemplo sobre %1$s</string>
+    <string name="errCorreoExiste">Este correo ya tiene una cuenta</string>
+    <string name="errRegistroFirebase">No se pudo crear la cuenta. Revisa tu conexión</string>
 
     <!-- ==================== FILA DE QUIZ (item_quiz) ==================== -->
     <string name="txtInfoItem">%1$d preguntas · %2$s</string>
