@@ -9,12 +9,16 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.util.Patterns
+import android.widget.Toast
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity() {
 
     // Campos del Login
     lateinit var edtCorreo: EditText
     lateinit var edtClave: EditText
+
+    lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,6 +33,7 @@ class MainActivity : AppCompatActivity() {
         // Traer los campos del layout
         edtCorreo = findViewById(R.id.edtCorreoLogin)
         edtClave = findViewById(R.id.edtClaveLogin)
+        auth = FirebaseAuth.getInstance()
     }
 
     // Ingresar: valida correo y clave, abre el Menú y cierra el Login
@@ -54,12 +59,27 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        startActivity(Intent(this, MenuActivity::class.java))
-        finish()
-    }
+// Revisar la cuenta en Firebase (solo llega aquí si pasó las validaciones)
+        auth.signInWithEmailAndPassword(correo, clave)
+            .addOnCompleteListener { tarea ->
+                if (tarea.isSuccessful) {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.msgBienvenida, correo),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    startActivity(Intent(this, MenuActivity::class.java))
+                    finish() // cierra el Login para que el botón atrás no vuelva a él
+                } else {
+                    // Clave incorrecta, cuenta que no existe o sin internet
+                    Toast.makeText(this, getString(R.string.errLoginFirebase), Toast.LENGTH_LONG)
+                        .show()
+                }
+            }
 
-    // Texto "¿No tienes cuenta? Regístrate": abre el Registro
-    fun irARegistro(view: View) {
-        startActivity(Intent(this, RegistroActivity::class.java))
+        // Texto "¿No tienes cuenta? Regístrate": abre el Registro
+        fun irARegistro(view: View) {
+            startActivity(Intent(this, RegistroActivity::class.java))
+        }
     }
 }
