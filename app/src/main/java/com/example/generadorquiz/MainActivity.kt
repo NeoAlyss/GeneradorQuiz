@@ -34,9 +34,14 @@ class MainActivity : AppCompatActivity() {
         edtCorreo = findViewById(R.id.edtCorreoLogin)
         edtClave = findViewById(R.id.edtClaveLogin)
         auth = FirebaseAuth.getInstance()
+        // Si ya hay una sesión abierta, ir directo al Menú
+        if (auth.currentUser != null) {
+            startActivity(Intent(this, MenuActivity::class.java))
+            finish()
+        }
     }
 
-    // Ingresar: valida correo y clave, abre el Menú y cierra el Login
+    // Ingresar: valida los campos y revisa la cuenta en Firebase
     fun ingresar(view: View) {
         val correo = edtCorreo.text.toString().trim()
         val clave = edtClave.text.toString()
@@ -76,10 +81,11 @@ class MainActivity : AppCompatActivity() {
                         .show()
                 }
             }
+    }
 
-        // Texto "¿No tienes cuenta? Regístrate": abre el Registro
-        fun irARegistro(view: View) {
-            startActivity(Intent(this, RegistroActivity::class.java))
-        }
+    // Texto "¿No tienes cuenta? Regístrate": abre el Registro
+    fun irARegistro(view: View) {
+        startActivity(Intent(this, RegistroActivity::class.java))
     }
 }
+

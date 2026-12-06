@@ -7,6 +7,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.content.Intent
 import android.view.View
+import com.google.firebase.auth.FirebaseAuth
 
 class MenuActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,8 +33,9 @@ class MenuActivity : AppCompatActivity() {
         startActivity(Intent(this, IAActivity::class.java))
     }
 
-    // Cerrar sesión: vuelve al Login y cierra todas las pantallas abiertas
+    // X: cierra la sesión en Firebase y vuelve al Login
     fun cerrarSesion(view: View) {
+        FirebaseAuth.getInstance().signOut()
         startActivity(Intent(this, MainActivity::class.java))
         finishAffinity()
     }

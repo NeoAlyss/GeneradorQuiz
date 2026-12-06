@@ -11,6 +11,7 @@ import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
 
 class ListaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -72,8 +73,9 @@ class ListaActivity : AppCompatActivity() {
         findViewById<LinearLayout>(R.id.layoutAvisoEliminar).visibility = View.GONE
     }
 
-    // X: vuelve al Login y cierra todas las pantallas abiertas
+    // X: cierra la sesión en Firebase y vuelve al Login
     fun cerrarSesion(view: View) {
+        FirebaseAuth.getInstance().signOut()
         startActivity(Intent(this, MainActivity::class.java))
         finishAffinity()
     }
