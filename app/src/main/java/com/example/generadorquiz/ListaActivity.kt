@@ -20,6 +20,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 class ListaActivity : AppCompatActivity() {
 
     lateinit var rvQuizzes: RecyclerView
+    var idAEliminar = ""   // el quiz que se eligió con el basurero
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -86,9 +87,28 @@ class ListaActivity : AppCompatActivity() {
         startActivity(Intent(this, EditarActivity::class.java))
     }
 
-    // Basurero: muestra el aviso
-    fun mostrarAvisoEliminar(view: View) {
+    // Basurero de una fila: guarda cuál quiz es y muestra el aviso
+    fun mostrarAvisoEliminar(id: String) {
+        idAEliminar = id
         findViewById<LinearLayout>(R.id.layoutAvisoEliminar).visibility = View.VISIBLE
+    }
+
+    // Eliminar: borra el quiz en Firestore y recarga la Lista
+    fun confirmarEliminar(view: View) {
+        val uid = FirebaseAuth.getInstance().currentUser!!.uid
+        FirebaseFirestore.getInstance()
+            .collection("usuarios").document(uid).collection("quizzes")
+            .document(idAEliminar)
+            .delete()
+            .addOnCompleteListener { task ->
+                findViewById<LinearLayout>(R.id.layoutAvisoEliminar).visibility = View.GONE
+                if (task.isSuccessful) {
+                    Toast.makeText(this, getString(R.string.msgQuizEliminado), Toast.LENGTH_SHORT).show()
+                    cargarQuizzes()
+                } else {
+                    Toast.makeText(this, task.exception?.message, Toast.LENGTH_LONG).show()
+                }
+            }
     }
 
     // Cancelar: esconde el aviso
@@ -96,11 +116,6 @@ class ListaActivity : AppCompatActivity() {
         findViewById<LinearLayout>(R.id.layoutAvisoEliminar).visibility = View.GONE
     }
 
-    // Eliminar: Toast y esconde el aviso
-    fun confirmarEliminar(view: View) {
-        Toast.makeText(this, getString(R.string.msgQuizEliminado), Toast.LENGTH_SHORT).show()
-        findViewById<LinearLayout>(R.id.layoutAvisoEliminar).visibility = View.GONE
-    }
 
     // X: cierra la sesión en Firebase y vuelve al Login
     fun cerrarSesion(view: View) {

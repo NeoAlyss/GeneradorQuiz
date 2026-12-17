@@ -7,6 +7,8 @@ import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class QuizAdapter(val quizzes: List<Quiz>) : RecyclerView.Adapter<QuizAdapter.QuizViewHolder>() {
 
@@ -16,6 +18,7 @@ class QuizAdapter(val quizzes: List<Quiz>) : RecyclerView.Adapter<QuizAdapter.Qu
         val txtInfo: TextView = view.findViewById(R.id.txtInfoItem)
         val txtVecesJugado: TextView = view.findViewById(R.id.txtVecesJugadoItem)
         val btnJugar: ImageButton = view.findViewById(R.id.btnJugarItem)
+        val btnEliminar: ImageButton = view.findViewById(R.id.btnEliminarItem)
     }
 
     // Crea una fila nueva a partir de item_quiz.xml
@@ -38,15 +41,27 @@ class QuizAdapter(val quizzes: List<Quiz>) : RecyclerView.Adapter<QuizAdapter.Qu
         holder.txtInfo.text = context.getString(R.string.txtInfoItem, quiz.preguntas, quiz.categoria)
         holder.txtVecesJugado.text = context.getString(R.string.txtVecesJugadoItem, quiz.vecesJugado)
 
-        // Botón ▶: suma 1 a las veces jugado de ESTA fila
+        // Botón ▶: suma 1 a las veces jugado de ESTA fila y lo guarda en Firestore
         holder.btnJugar.setOnClickListener {
             quiz.vecesJugado++
             holder.txtVecesJugado.text = context.getString(R.string.txtVecesJugadoItem, quiz.vecesJugado)
+
+            val uid = FirebaseAuth.getInstance().currentUser!!.uid
+            FirebaseFirestore.getInstance()
+                .collection("usuarios").document(uid).collection("quizzes")
+                .document(quiz.id)
+                .update("vecesJugado", quiz.vecesJugado)
+        }
+
+        // Basurero: le avisa a la Lista cuál quiz se quiere eliminar
+        holder.btnEliminar.setOnClickListener {
+            (context as ListaActivity).mostrarAvisoEliminar(quiz.id)
         }
 
         // Tocar la fila: abre el Detalle con los datos de este quiz
         holder.itemView.setOnClickListener {
             val intent = Intent(context, DetalleActivity::class.java)
+            intent.putExtra("id", quiz.id)
             intent.putExtra("titulo", quiz.titulo)
             intent.putExtra("categoria", quiz.categoria)
             intent.putExtra("preguntas", quiz.preguntas)

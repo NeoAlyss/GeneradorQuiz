@@ -101,5 +101,13 @@
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
         android:text="@string/btnEditarDetalle" />
+    <Button
+        android:id="@+id/btnEliminarDetalle"
+        android:onClick="eliminarQuiz"
+        style="@style/BotonPeligro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:text="@string/btnEliminarLista" />
 
 </LinearLayout>
