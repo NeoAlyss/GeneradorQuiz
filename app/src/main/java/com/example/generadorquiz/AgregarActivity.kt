@@ -3,24 +3,29 @@ package com.example.generadorquiz
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.Spinner
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import android.widget.Spinner
-import android.widget.Toast
+import androidx.core.widget.doAfterTextChanged
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
 class AgregarActivity : AppCompatActivity() {
 
+    // Máximo de preguntas por quiz (por ahora)
+    val maxPreguntas = 20
+
     // Campos del formulario
     lateinit var edtNombre: EditText
     lateinit var edtDescripcion: EditText
     lateinit var edtCantidad: EditText
-    lateinit var preguntas: List<EditText>   // las 4 preguntas
-    lateinit var opciones: List<EditText>    // las 12 opciones (3 por pregunta)
     lateinit var spCategoria: Spinner
+    lateinit var contenedorPreguntas: LinearLayout   // aquí se agregan los bloques de preguntas
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,27 +42,62 @@ class AgregarActivity : AppCompatActivity() {
         edtDescripcion = findViewById(R.id.edtCrearDescripcionQuiz)
         edtCantidad = findViewById(R.id.edtCantPreguntasAgregar)
         spCategoria = findViewById(R.id.spCategoriaAgregar)
+        contenedorPreguntas = findViewById(R.id.contenedorPreguntas)
 
-        preguntas = listOf(
-            findViewById(R.id.edtPregunta1),
-            findViewById(R.id.edtPregunta2),
-            findViewById(R.id.edtPregunta3),
-            findViewById(R.id.edtPregunta4)
+        // Cada vez que cambia el número (con −/+ o escrito a mano), se ajustan los bloques
+        edtCantidad.doAfterTextChanged { ajustarPreguntas() }
+        ajustarPreguntas()
+    }
+
+    // Deja tantos bloques de pregunta como diga el número (de 0 a 20)
+    fun ajustarPreguntas() {
+        val cantidad = (edtCantidad.text.toString().toIntOrNull() ?: 0).coerceIn(0, maxPreguntas)
+
+        // Si faltan, se agregan al final
+        while (contenedorPreguntas.childCount < cantidad) {
+            agregarBloque(contenedorPreguntas.childCount + 1)
+        }
+        // Si sobran, se quitan los últimos (los de arriba no pierden lo escrito)
+        while (contenedorPreguntas.childCount > cantidad) {
+            contenedorPreguntas.removeViewAt(contenedorPreguntas.childCount - 1)
+        }
+    }
+
+    // Crea un bloque a partir de item_pregunta_form.xml y lo agrega al final
+    fun agregarBloque(numero: Int) {
+        val bloque = layoutInflater.inflate(R.layout.item_pregunta_form, contenedorPreguntas, false)
+
+        bloque.findViewById<EditText>(R.id.edtPreguntaForm).hint =
+            getString(R.string.edtPreguntaHint, numero)
+
+        // Solo un círculo marcado por pregunta: la respuesta correcta
+        val radios = radiosDe(bloque)
+        for (radio in radios) {
+            radio.setOnClickListener {
+                for (otro in radios) {
+                    otro.isChecked = (otro == radio)
+                }
+            }
+        }
+
+        contenedorPreguntas.addView(bloque)
+    }
+
+    // Los 3 círculos de un bloque
+    fun radiosDe(bloque: View): List<RadioButton> {
+        return listOf(
+            bloque.findViewById(R.id.rbOpcion1),
+            bloque.findViewById(R.id.rbOpcion2),
+            bloque.findViewById(R.id.rbOpcion3)
         )
+    }
 
-        opciones = listOf(
-            findViewById(R.id.edtP1Op1),
-            findViewById(R.id.edtP1Op2),
-            findViewById(R.id.edtP1Op3),
-            findViewById(R.id.edtP2Op1),
-            findViewById(R.id.edtP2Op2),
-            findViewById(R.id.edtP2Op3),
-            findViewById(R.id.edtP3Op1),
-            findViewById(R.id.edtP3Op2),
-            findViewById(R.id.edtP3Op3),
-            findViewById(R.id.edtP4Op1),
-            findViewById(R.id.edtP4Op2),
-            findViewById(R.id.edtP4Op3)
+    // Los 3 campos de opción de un bloque
+    fun opcionesDe(bloque: View): List<EditText> {
+        return listOf(
+            bloque.findViewById(R.id.edtOpcion1),
+            bloque.findViewById(R.id.edtOpcion2),
+            bloque.findViewById(R.id.edtOpcion3)
         )
     }
 
@@ -69,17 +109,19 @@ class AgregarActivity : AppCompatActivity() {
         }
     }
 
-    // Botón + : suma 1
+    // Botón + : suma 1, sin pasar del máximo
     fun sumarPreguntas(view: View) {
-        val valorActual = edtCantidad.text.toString().toIntOrNull() ?: 1
-        edtCantidad.setText((valorActual + 1).toString())
+        val valorActual = edtCantidad.text.toString().toIntOrNull() ?: 0
+        if (valorActual < maxPreguntas) {
+            edtCantidad.setText((valorActual + 1).toString())
+        }
     }
 
     fun volver(view: View) {
         finish()
     }
 
-    // Guardar: valida los campos y guarda el quiz en Firestore
+    // Guardar: valida todo y guarda el quiz con sus preguntas en Firestore
     fun guardarQuiz(view: View) {
         val titulo = edtNombre.text.toString().trim()
         if (titulo.isEmpty()) {
@@ -95,11 +137,45 @@ class AgregarActivity : AppCompatActivity() {
             return
         }
 
-        val preguntas = edtCantidad.text.toString().toIntOrNull()
-        if (preguntas == null || preguntas < 1) {
+        val cantidad = edtCantidad.text.toString().toIntOrNull()
+        if (cantidad == null || cantidad !in 1..maxPreguntas) {
             edtCantidad.error = getString(R.string.errCantidadInvalida)
             edtCantidad.requestFocus()
             return
+        }
+
+        // Validar y armar cada pregunta (una por bloque)
+        val listaPreguntas = mutableListOf<HashMap<String, Any>>()
+        for (i in 0 until contenedorPreguntas.childCount) {
+            val bloque = contenedorPreguntas.getChildAt(i)
+
+            val edtPregunta = bloque.findViewById<EditText>(R.id.edtPreguntaForm)
+            val textoPregunta = edtPregunta.text.toString().trim()
+            if (textoPregunta.isEmpty()) {
+                edtPregunta.error = getString(R.string.errPreguntaVacia)
+                edtPregunta.requestFocus()
+                return
+            }
+
+            val textosOpciones = mutableListOf<String>()
+            for (campo in opcionesDe(bloque)) {
+                val texto = campo.text.toString().trim()
+                if (texto.isEmpty()) {
+                    campo.error = getString(R.string.errOpcionVacia)
+                    campo.requestFocus()
+                    return
+                }
+                textosOpciones.add(texto)
+            }
+
+            // 0, 1 o 2: la opción marcada como correcta
+            val correcta = radiosDe(bloque).indexOfFirst { it.isChecked }
+
+            listaPreguntas.add(hashMapOf(
+                "pregunta" to textoPregunta,
+                "opciones" to textosOpciones,
+                "correcta" to correcta
+            ))
         }
 
         val categoria = spCategoria.selectedItem.toString()
@@ -109,7 +185,8 @@ class AgregarActivity : AppCompatActivity() {
             "titulo" to titulo,
             "descripcion" to descripcion,
             "categoria" to categoria,
-            "preguntas" to preguntas,
+            "preguntas" to cantidad,
+            "listaPreguntas" to listaPreguntas,
             "vecesJugado" to 0
         )
 
