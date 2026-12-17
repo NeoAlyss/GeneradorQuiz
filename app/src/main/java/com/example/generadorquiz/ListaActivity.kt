@@ -1,3 +1,6 @@
+// Los onClick del XML exigen recibir "view" aunque no se use
+@file:Suppress("UNUSED_PARAMETER")
+
 package com.example.generadorquiz
 
 import android.os.Bundle
@@ -12,8 +15,12 @@ import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class ListaActivity : AppCompatActivity() {
+
+    lateinit var rvQuizzes: RecyclerView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -24,20 +31,42 @@ class ListaActivity : AppCompatActivity() {
             insets
         }
 
-        // Datos de la lista (por ahora escritos en el código)
-        val quizzes = listOf(
-            Quiz("Capitales de Sudamérica", "Geografía", 10, 0),
-            Quiz("Sistema Solar", "Ciencias", 8, 0),
-            Quiz("Historia de Chile", "Historia", 12, 0),
-            Quiz("Tablas de multiplicar", "Matemáticas", 10, 0),
-            Quiz("Animales de Chile", "Ciencias", 6, 0),
-            Quiz("Banderas del mundo", "Geografía", 15, 0)
-        )
-
-        // Conectar el RecyclerView con su adaptador
-        val rvQuizzes = findViewById<RecyclerView>(R.id.rvQuizzesLista)
+        // Conectar el RecyclerView (los datos llegan en onResume)
+        rvQuizzes = findViewById(R.id.rvQuizzesLista)
         rvQuizzes.layoutManager = LinearLayoutManager(this)
-        rvQuizzes.adapter = QuizAdapter(quizzes)
+    }
+
+    // Cada vez que la pantalla vuelve a verse, se leen los quizzes
+    override fun onResume() {
+        super.onResume()
+        cargarQuizzes()
+    }
+
+    // Lee los quizzes de esta cuenta desde Firestore, ordenados por título
+    fun cargarQuizzes() {
+        val uid = FirebaseAuth.getInstance().currentUser!!.uid
+        FirebaseFirestore.getInstance()
+            .collection("usuarios").document(uid).collection("quizzes")
+            .orderBy("titulo")
+            .get()
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    val quizzes = mutableListOf<Quiz>()
+                    for (doc in task.result) {
+                        quizzes.add(Quiz(
+                            doc.id,
+                            doc.getString("titulo") ?: "",
+                            doc.getString("descripcion") ?: "",
+                            doc.getString("categoria") ?: "",
+                            doc.getLong("preguntas") ?: 0L,
+                            doc.getLong("vecesJugado") ?: 0L
+                        ))
+                    }
+                    rvQuizzes.adapter = QuizAdapter(quizzes)
+                } else {
+                    Toast.makeText(this, task.exception?.message, Toast.LENGTH_LONG).show()
+                }
+            }
     }
 
     // Flecha: vuelve al Menú

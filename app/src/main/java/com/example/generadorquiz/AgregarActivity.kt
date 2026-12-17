@@ -1,5 +1,9 @@
+// Los onClick del XML exigen recibir "view" aunque no se use
+@file:Suppress("UNUSED_PARAMETER")
+
 package com.example.generadorquiz
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
@@ -101,7 +105,8 @@ class AgregarActivity : AppCompatActivity() {
         )
     }
 
-    // Botón − : resta 1, sin bajar de 1
+    // Botón −: resta 1, sin bajar de 1
+    @SuppressLint("SetTextI18n")   // es solo un número, no un texto para traducir
     fun restarPreguntas(view: View) {
         val valorActual = edtCantidad.text.toString().toIntOrNull() ?: 1
         if (valorActual > 1) {
@@ -109,7 +114,8 @@ class AgregarActivity : AppCompatActivity() {
         }
     }
 
-    // Botón + : suma 1, sin pasar del máximo
+    // Botón +: suma 1, sin pasar del máximo
+    @SuppressLint("SetTextI18n")
     fun sumarPreguntas(view: View) {
         val valorActual = edtCantidad.text.toString().toIntOrNull() ?: 0
         if (valorActual < maxPreguntas) {
@@ -121,7 +127,7 @@ class AgregarActivity : AppCompatActivity() {
         finish()
     }
 
-    // Guardar: valida todo y guarda el quiz con sus preguntas en Firestore
+    // Guardar: valida los campos y guarda el quiz con sus preguntas en Firestore
     fun guardarQuiz(view: View) {
         val titulo = edtNombre.text.toString().trim()
         if (titulo.isEmpty()) {
@@ -190,6 +196,9 @@ class AgregarActivity : AppCompatActivity() {
             "vecesJugado" to 0
         )
 
+        // Evita guardar dos veces mientras Firestore responde
+        view.isEnabled = false
+
         FirebaseFirestore.getInstance()
             .collection("usuarios").document(uid).collection("quizzes")
             .add(datos)
@@ -198,6 +207,7 @@ class AgregarActivity : AppCompatActivity() {
                     Toast.makeText(this, getString(R.string.msgQuizCreado, categoria, titulo), Toast.LENGTH_SHORT).show()
                     finish()
                 } else {
+                    view.isEnabled = true
                     Toast.makeText(this, task.exception?.message, Toast.LENGTH_LONG).show()
                 }
             }

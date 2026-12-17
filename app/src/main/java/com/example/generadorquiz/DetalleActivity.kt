@@ -1,3 +1,6 @@
+// Los onClick del XML exigen recibir "view" aunque no se use
+@file:Suppress("UNUSED_PARAMETER")
+
 package com.example.generadorquiz
 
 import android.os.Bundle
@@ -22,8 +25,8 @@ class DetalleActivity : AppCompatActivity() {
         // Recibir los datos que mandó la Lista
         val titulo = intent.getStringExtra("titulo")
         val categoria = intent.getStringExtra("categoria")
-        val preguntas = intent.getIntExtra("preguntas", 0)
-        val vecesJugado = intent.getIntExtra("vecesJugado", 0)
+        val preguntas = intent.getLongExtra("preguntas", 0L)
+        val vecesJugado = intent.getLongExtra("vecesJugado", 0L)
 
         // Mostrarlos en pantalla
         findViewById<TextView>(R.id.txtNombreQuizDetalle).text = titulo
