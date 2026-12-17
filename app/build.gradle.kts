@@ -44,4 +44,5 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
 }
