@@ -9,6 +9,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.widget.Spinner
 import android.widget.Toast
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class AgregarActivity : AppCompatActivity() {
 
@@ -77,19 +79,50 @@ class AgregarActivity : AppCompatActivity() {
         finish()
     }
 
-    // Guardar: valida el nombre y muestra la categoría elegida
+    // Guardar: valida los campos y guarda el quiz en Firestore
     fun guardarQuiz(view: View) {
-        val nombre = edtNombre.text.toString().trim()
-
-        if (nombre.isEmpty()) {
+        val titulo = edtNombre.text.toString().trim()
+        if (titulo.isEmpty()) {
             edtNombre.error = getString(R.string.errNombreQuizVacio)
             edtNombre.requestFocus()
             return
         }
 
-        val categoria = spCategoria.selectedItem.toString()
+        val descripcion = edtDescripcion.text.toString().trim()
+        if (descripcion.isEmpty()) {
+            edtDescripcion.error = getString(R.string.errDescripcionVacia)
+            edtDescripcion.requestFocus()
+            return
+        }
 
-        Toast.makeText(this, getString(R.string.msgQuizCreado, categoria, nombre), Toast.LENGTH_LONG).show()
-        finish()
+        val preguntas = edtCantidad.text.toString().toIntOrNull()
+        if (preguntas == null || preguntas < 1) {
+            edtCantidad.error = getString(R.string.errCantidadInvalida)
+            edtCantidad.requestFocus()
+            return
+        }
+
+        val categoria = spCategoria.selectedItem.toString()
+        val uid = FirebaseAuth.getInstance().currentUser!!.uid
+
+        val datos = hashMapOf(
+            "titulo" to titulo,
+            "descripcion" to descripcion,
+            "categoria" to categoria,
+            "preguntas" to preguntas,
+            "vecesJugado" to 0
+        )
+
+        FirebaseFirestore.getInstance()
+            .collection("usuarios").document(uid).collection("quizzes")
+            .add(datos)
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    Toast.makeText(this, getString(R.string.msgQuizCreado, categoria, titulo), Toast.LENGTH_SHORT).show()
+                    finish()
+                } else {
+                    Toast.makeText(this, task.exception?.message, Toast.LENGTH_LONG).show()
+                }
+            }
     }
 }

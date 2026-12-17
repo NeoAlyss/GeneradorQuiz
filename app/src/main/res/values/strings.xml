@@ -80,6 +80,8 @@
     <string name="edtOpcion1Hint">Opción 1</string>
     <string name="edtOpcion2Hint">Opción 2</string>
     <string name="edtOpcion3Hint">Opción 3</string>
+    <string name="errDescripcionVacia">Ingresa una descripción para el quiz</string>
+    <string name="errCantidadInvalida">Ingresa un número de preguntas válido (mínimo 1)</string>
 
     <!-- ==================== AGREGAR ==================== -->
     <string name="txtTituloAgregar">Crear nuevo Quiz</string>
