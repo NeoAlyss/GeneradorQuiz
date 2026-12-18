@@ -145,4 +145,13 @@
     <!-- ==================== FILA DE QUIZ (item_quiz) ==================== -->
     <string name="txtInfoItem">%1$d preguntas · %2$s</string>
     <string name="txtVecesJugadoItem">Jugado %1$d veces</string>
+
+    <!-- ==================== IA (Gemini) ==================== -->
+    <string name="modeloGemini" translatable="false">gemini-3.5-flash-lite</string>
+    <string name="peticionIA">%1$s (%2$d preguntas)</string>
+    <string name="instruccionIA">Eres un asistente para estudiar con quizzes. Estos son los quizzes guardados de la persona:\n%2$s\nLa persona pide: %1$s. Usando solo los quizzes de la lista, elige el que más se relacione con lo que pide y nómbralo por su título. Luego crea esa cantidad de preguntas nuevas para ese quiz, cada una con 4 alternativas (A, B, C y D), e indica cuál es la correcta. Si ningún quiz se relaciona, dilo y sugiere el más cercano. Responde en español, con lenguaje respetuoso y sin formato Markdown.</string>
+    <string name="txtLeyendoIA">Leyendo tus quizzes…</string>
+    <string name="txtPensandoIA">Pensando las preguntas…</string>
+    <string name="txtSinQuizzesIA">Primero crea al menos un quiz para que la IA pueda trabajar con él.</string>
+    <string name="errIA">No se pudo generar la respuesta. Revisa tu conexión e intenta de nuevo.</string>
 </resources>
